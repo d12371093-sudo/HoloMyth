@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>hololive production｜公司介紹</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:'Times New Roman', Times, serif;
+  background:
+  radial-gradient(circle at 20% 30%, rgba(80, 182, 255, 0.67), transparent 45%),
+radial-gradient(circle at 80% 25%, rgba(253, 54, 87, 0.674), transparent 45%),
+radial-gradient(circle at 30% 80%, rgba(230, 170, 250, 0.629), transparent 45%),
+radial-gradient(circle at 70% 75%, rgba(247, 166, 66, 0.721), transparent 45%),
+radial-gradient(circle at 50% 50%, rgba(255, 229, 151, 0.758), transparent 50%),
+#0f1220;
+  color:#ddf5ff;
+  text-align:center;
+}
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  background:
+    radial-gradient(circle at 20% 30%, rgba(255,80,120,.25), transparent 45%),
+    radial-gradient(circle at 80% 25%, rgba(255,180,80,.25), transparent 45%),
+    radial-gradient(circle at 30% 80%, rgba(120,180,255,.25), transparent 45%),
+    radial-gradient(circle at 70% 75%, rgba(120,220,255,.25), transparent 45%),
+    radial-gradient(circle at 50% 50%, rgba(200,200,220,.15), transparent 50%);
+  z-index:-1;
+}
+/* ===== 懸浮選單 ===== */
+.menu-floating{
+  position:fixed;
+  top:1rem;
+  left:1rem;
+  display:flex;
+  gap:.6rem;
+  z-index:999;
+}
+.menu-floating a{
+  padding:.5rem .9rem;
+  border-radius:999px;
+  background:rgba(91, 93, 96, 0.36);
+  backdrop-filter:blur(8px);
+  font-size:.9rem;
+  transition:.3s;
+    color:#fff;
+}
+.menu-floating a:hover{
+  background:rgba(255,255,255,.45);
+}
+
+/* ===== Hero（全站統一） ===== */
+.hero{
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:6rem 1rem 4rem;
+  position:relative;
+}
+
+.hero-inner{
+  max-width:900px;
+  animation:fadeUp 1.2s ease forwards;
+}
+
+.hero h1{
+  font-size:2.8rem;
+  margin:1.5rem 0 .5rem;
+}
+
+.hero-sub{
+  font-size:1.1rem;
+  opacity:.85;
+  margin-bottom:2rem;
+}
+
+/* ===== Logo ===== */
+.hero-logo{
+  width:360px;
+  max: width 100px;
+  margin-bottom:1rem;
+  filter:drop-shadow(0 15px 40px rgba(0,0,0,.6));
+}
+
+/* ===== CTA 按鈕（與首頁一致） ===== */
+.btn-start{
+  margin-top:2.5rem;
+  padding:.7rem 1.8rem;
+  border-radius:999px;
+   background:rgba(159, 229, 255, 0.641);
+  backdrop-filter:blur(8px);
+  color:#fff;
+  opacity:0;
+  font-weight:500;
+  display:inline-block;
+  transition:.3s;
+  animation:fadeUp 1.6s ease forwards;
+
+}
+.btn-start:hover{
+  background:rgba(228, 247, 255, 0.785);
+}
+
+.hero.fade-out {
+  animation: heroFadeOut .8s ease forwards;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+@keyframes heroFadeOut {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+}
+/* ===== 動畫 ===== */
+@keyframes titleIn{
+  from{opacity:0;transform:translateY(30px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(20px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+/* ===== 區塊 ===== */
+section{
+  max-width:1100px;
+  margin:auto;
+  padding:4rem 1rem;
+}
+h2{
+  font-size:2rem;
+  margin-bottom:1.5rem;
+}
+html{
+  scroll-behavior:smooth;
+}
+
+
+/* 改良版圖片卡片展示 */
+.gallery-fixed{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+  gap:1.5rem;
+  margin-top:1rem;
+}
+
+.gallery-card{
+  background:rgba(26,30,58,.85);
+  padding:1rem;
+  border-radius:16px;
+  box-shadow:0 10px 25px rgba(0,0,0,.4);
+  text-align:center;
+}
+
+.gallery-card img{
+  width:100%;
+  height:200px;
+  object-fit:cover;
+  border-radius:12px;
+}
+.gallery-card p{
+  margin-top:.8rem;
+  font-size:.94rem;
+  opacity:.85;
+}
+.gallery-card{
+  text-decoration:none;
+  color:#fff;
+  transition:
+    transform .3s ease,
+    box-shadow .3s ease,
+    filter .3s ease;
+}
+
+.gallery-card:hover{
+  transform:translateY(-8px);
+  box-shadow:0 18px 40px rgba(207, 246, 255, 0.392);
+  filter:brightness(1.08);
+}
+
+/* ===== 卡片區 ===== */
+.cards{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:1.5rem;
+}
+.card{
+  background:rgba(26,30,58,.85);
+  padding:1.6rem;
+  border-radius:18px;
+  box-shadow:0 10px 30px rgba(0,0,0,.4);
+}
+.card h3{
+  margin-bottom:.6rem;
+}
+
+/* ===== footer ===== */
+footer{
+  text-align:center;
+  padding:2rem 1rem;
+  opacity:.6;
+  font-size:.85rem;
+}
+/* ===== Floating Controls ===== */
+
+.carousel-control:hover{
+  background:rgba(255, 247, 224, 0.35);
+  transform:translateY(-50%) scale(1.15);
+}
+
+.carousel-control.prev{ left: 10px; }
+.carousel-control.next{ right: 10px; }
+
+/* ===== 聯絡區 ===== */
+.contact-section{
+  padding:5rem 1.5rem 6rem;
+  text-align:center;
+}
+
+.section-title{
+  font-size:1.8rem;
+  margin-bottom:3rem;
+}
+
+.contact-grid{
+  max-width:1100px;
+  margin:0 auto;
+  display:grid;
+  grid-template-columns:repeat(auto-fit, minmax(260px,1fr));
+  gap:2rem;
+}
+
+.contact-block{
+  background:rgba(255,255,255,.15);
+  backdrop-filter:blur(12px);
+  border-radius:20px;
+  padding:2rem 1.8rem;
+  text-align:left;
+  transition:.3s ease;
+}
+
+.contact-block:hover{
+  transform:translateY(-6px);
+  background:rgba(255, 254, 232, 0.22);
+}
+
+.contact-block h3{
+  font-size:1.2rem;
+  margin-bottom:1.2rem;
+}
+
+.contact-block ul{
+  list-style:none;
+  padding:0;
+  margin:0;
+}
+
+.contact-block li{
+  margin-bottom:.8rem;
+}
+
+.contact-block a{
+  color:#fff;
+  text-decoration:none;
+  opacity:.85;
+  transition:.2s;
+}
+
+.contact-block a:hover{
+  opacity:1;
+  text-decoration:underline;
+}
+
+/* 手機版 */
+@media (max-width:768px){
+  .contact-section{
+    padding:4rem 1rem;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="menu-floating">
+  <a href="index.html">首頁</a>
+  <a href="about.html">公司</a>
+  <a href="member.html">成員</a>
+  <a href="media.html">媒體</a>
+  <a href="merch.html">周邊</a>
+</div>
+
+<!-- ===== Company Hero ===== -->
+<section class="hero about-hero">
+  <div class="hero-inner">
+    <img class="hero-logo" src="pic/Hololive-Logo-2016.png" alt="hololive production">
+    <p class="hero-sub">虛擬藝能與娛樂文化的未來</h1>
+<br>
+<br>
+    <a href="#about-content" class="btn-start">了解更多</a>
+</section>
+
+  
+</div>
+<!-- ===== 公司簡介 ===== -->
+<section id="about-content">
+  <h2 >公司概述</h2>
+  <p>
+    hololive production 成立於 2017 年，最初以 VR 與直播技術為核心，
+    隨著 VTuber 文化的發展逐步轉型為全球規模的虛擬藝人經紀公司。
+  </p>
+  <p style="margin-top:1rem;opacity:.85;">
+    旗下藝人以 YouTube 與直播平台為主要活動場域，
+    內容涵蓋遊戲實況、音樂創作、談話節目與大型線上演唱會，
+    並持續拓展至實體活動與國際市場。
+  </p>
+</section>
+
+<!-- ===== 圖片展示 ===== -->
+<section>
+  <h2>代表性活動與演出</h2>
+
+  <div class="gallery-fixed">
+
+  <a class="gallery-card" href="https://hololive.hololivepro.com/en/events/hololivesuperexpo2024/" target="_blank">
+    <img src="pic/EXPO2024.png" alt="hololive SUPER EXPO 2024 & 5th fes Capture the Moment">
+    <p>hololive 5th fes.「Capture the Moment」演唱會 & SUPER EXPO 2024</p>
+  </a>
+
+  <a class="gallery-card" href="https://hololive.hololivepro.com/events/connecttheworld/" target="_blank">
+    <img src="pic/1stConcert.jpg" alt="hololive English Connect the World">
+    <p>hololive English 1st Concert -Connect the World-</p>
+  </a>
+
+  <a class="gallery-card" href="https://hololive.hololivepro.com/en/events/hololivestage24/" target="_blank">
+    <img src="pic/24.png" alt="hololive STAGE World Tour '24 Soar!">
+    <p>hololive STAGE World Tour ’24「Soar!」世界巡演</p>
+  </a>
+
+  <a class="gallery-card" href="https://hololivesuperexpo2025.hololivepro.com/" target="_blank">
+    <img src="pic/SUPEREXPO-2025.png" alt="hololive SUPER EXPO 2025">
+    <p>hololive SUPER EXPO 2025 展覽活動</p>
+  </a>
+
+  <a class="gallery-card" href="https://hololivepro.com/news_en/20230215-01-8/" target="_blank">
+    <img src="pic/Myth_3Dcollab.png" alt="hololive EN Myth 3D Showcase">
+    <p>hololive English -Myth- 3D Showcase</p>
+  </a>
+
+
+  <a class="gallery-card" href="https://hololiveerror.hololivepro.com/" target="_blank">
+    <img src="pic/holoerror.png"alt= holoerror
+    >
+    <p>hololive ERROR 世界觀延伸企劃</p>
+  </a>
+
+</div>
+<!-- ===== 品牌特色 ===== -->
+<section>
+  <h2>hololive 的特色</h2>
+
+  <div class="cards">
+    <div class="card">
+      <h3>角色世界觀</h3>
+      <p>
+        每位 VTuber 都擁有獨立的角色設定與背景故事，
+        結合直播內容形成獨特的虛擬人格魅力。
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>高品質製作</h3>
+      <p>
+        從 Live2D、3D 模型到音樂與演唱會，
+        hololive 持續投入高規格製作水準。
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>全球化發展</h3>
+      <p>
+        除日本本部外，也積極拓展英語圈與其他海外市場，
+        成為 VTuber 國際化的重要代表。
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="contact-section">
+  <h2 class="section-title">官方連結與聯絡管道</h2>
+
+  <div class="contact-grid">
+    <!-- 左側：網站連結 -->
+    <div class="contact-block">
+      <h3>hololive production</h3>
+      <ul>
+        <li><a href="https://hololivepro.com/" target="_blank">官方網站</a></li>
+        <li><a href="https://shop.hololivepro.com/" target="_blank">Official Shop</a></li>
+        <li><a href="https://en.hololive.tv/" target="_blank">hololive English</a></li>
+        <li><a href="https://holostars.hololivepro.com/" target="_blank">HOLOSTARS</a></li>
+      </ul>
+    </div>
+
+    <!-- 右側：社群 -->
+    <div class="contact-block">
+      <h3>官方社群平台</h3>
+      <ul class="social-list">
+        <li><a href="https://www.youtube.com/@hololive" target="_blank">YouTube</a></li>
+        <li><a href="https://twitter.com/hololive_En" target="_blank">X / Twitter</a></li>
+        <li><a href="https://www.tiktok.com/@hololive_official" target="_blank">TikTok</a></li>
+        <li><a href="https://www.instagram.com/hololive_official/" target="_blank">Instagram</a></li>
+        <li><a href="https://www.reddit.com/r/Hololive/" target="_blank">Reddit</a></li>
+        </ul>
+        </div>
+  </div>
+<br>
+  <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3237.847695312743!2d139.71638841137036!3d35.75454807244917!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x60189293d3f5a7a5%3A0xa6daa8fffb373444!2zMS1jaMWNbWUtNi0xIEthZ2EsIEl0YWJhc2hpIENpdHksIFRva3lvIDE3My0wMDAz5pel5pys!5e0!3m2!1szh-TW!2stw!4v1768505575526!5m2!1szh-TW!2stw" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+</section>
+
+<footer>
+  © COVER Corp.｜本頁為非官方粉絲向網站
+</footer>
+
+</body>
+</html>

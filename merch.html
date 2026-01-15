@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Merchandise</title>
+</head>
+
+<body>
+<style>
+body{
+  font-family:'Times New Roman', Times, serif;
+  background:
+  radial-gradient(circle at 20% 30%, rgba(80, 182, 255, 0.352), transparent 45%),
+radial-gradient(circle at 80% 25%, rgba(253, 54, 87, 0.25), transparent 45%),
+radial-gradient(circle at 30% 80%, rgba(230, 170, 250, 0.25), transparent 45%),
+radial-gradient(circle at 70% 75%, rgba(247, 165, 66, 0.25), transparent 45%),
+radial-gradient(circle at 50% 50%, rgba(255, 229, 151, 0.15), transparent 50%),
+#0f1220;
+  color:#ddf5ff;
+  text-align:center;
+  background-attachment: fixed;
+}
+
+.menu-floating{position:fixed;top:1rem;right:1rem;display:flex;gap:.6rem}
+.menu-floating a{
+  padding:.5rem .9rem;
+  border-radius:999px;
+  background:rgba(255,255,255,.15);
+  backdrop-filter:blur(8px);
+}
+h1{margin:5rem 0 2rem;font-weight:300}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:2rem;
+  max-width:900px;
+  margin:auto;
+}
+.card{
+  background:rgba(255,255,255,.1);
+  padding:2rem;
+  border-radius:20px;
+}
+/* ===== 懸浮選單 ===== */
+.menu-floating{
+  position:fixed;
+  top:1rem;
+  left:1rem;
+  display:flex;
+  gap:.6rem;
+  z-index:999;
+}
+.menu-floating a{
+  padding:.5rem .9rem;
+  border-radius:999px;
+  background:rgba(91, 93, 96, 0.36);
+  backdrop-filter:blur(8px);
+  font-size:.9rem;
+  transition:.3s;
+    color:#fff;
+}
+.menu-floating a:hover{
+  background:rgba(255,255,255,.45);
+}
+</style>
+</body>
+
+<body>
+
+<div class="menu-floating">
+  <a href="index.html">首頁</a>
+   <a href="about.html">公司</a>
+  <a href="member.html">成員</a>
+  <a href="media.html">媒體</a>
+  <a href="merch.html">周邊</a>
+</div>
+
+<h1>官方周邊商品</h1>
+<p>所有商品請以官方商店為準</p>
+
+<a href="https://shop.hololivepro.com/" target="_blank"
+   style="display:inline-block;margin-top:2rem;padding:1rem 2rem;
+          background:#6dd6ff;color:#000;border-radius:999px;">
+  前往 hololive 官方商店
+</a>
+
+</body>
+</html>

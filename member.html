@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HOLOLIVE EN Myth</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+  font-family:'Times New Roman', Times, serif;
+  background:
+  radial-gradient(circle at 20% 30%, rgba(80, 182, 255, 0.67), transparent 45%),
+radial-gradient(circle at 80% 25%, rgba(253, 54, 87, 0.674), transparent 45%),
+radial-gradient(circle at 30% 80%, rgba(230, 170, 250, 0.629), transparent 45%),
+radial-gradient(circle at 70% 75%, rgba(247, 166, 66, 0.721), transparent 45%),
+radial-gradient(circle at 50% 50%, rgba(255, 229, 151, 0.758), transparent 50%),
+#0f1220;
+  color:#ddf5ff;
+  text-align:center;
+}
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  background:
+    radial-gradient(circle at 20% 30%, rgba(255,80,120,.25), transparent 45%),
+    radial-gradient(circle at 80% 25%, rgba(255,180,80,.25), transparent 45%),
+    radial-gradient(circle at 30% 80%, rgba(120,180,255,.25), transparent 45%),
+    radial-gradient(circle at 70% 75%, rgba(120,220,255,.25), transparent 45%),
+    radial-gradient(circle at 50% 50%, rgba(200,200,220,.15), transparent 50%);
+  z-index:-1;
+}
+
+section {
+  padding: 80px 20px;
+}
+
+.hero{
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  padding:5rem;
+  background:
+    linear-gradient(rgba(173, 225, 255, 0.214),rgba(25, 32, 68, 0.745)),
+    url("pic/holomyth3.png") center/cover no-repeat;
+}
+.hero-content {
+  position: relative;
+  text-align: center;
+}
+.hero h1 {
+  font-size: 3rem;
+  letter-spacing: 2px;
+}
+.hero p {
+  max-width: 600px;
+  margin: 20px auto 0;
+}
+
+
+/* ===== 懸浮選單 ===== */
+.menu-floating{
+  position:fixed;
+  top:1rem;
+  left:1rem;
+  display:flex;
+  gap:.6rem;
+  z-index:999;
+}
+.menu-floating a{
+  padding:.5rem .9rem;
+  border-radius:999px;
+  background:rgba(91, 93, 96, 0.36);
+  backdrop-filter:blur(8px);
+  font-size:.9rem;
+  transition:.3s;
+    color:#fff;
+}
+.menu-floating a:hover{
+  background:rgba(255,255,255,.45);
+}
+
+/* ===== 團體介紹 ===== */
+.about {
+  background-color: #121833;
+}
+.about p {
+  max-width: 800px;
+  margin: auto;
+  text-align: center;
+}
+
+/* ===== 成員卡片 ===== */
+.members {
+  background-color:
+   #121833
+}
+.members {
+  padding: 80px 20px;
+}
+.member-grid {
+  max-width: 4500px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 24px;
+}
+.member-card {
+  background: #2e3b64;
+  border-radius: 16px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: .3s;
+}
+.member-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 24px rgba(190, 235, 255, 0.479);
+}
+.member-card img {
+  width: 100%;
+
+  object-fit: contain;
+  background: #fafafa;
+}
+.member-info {
+  padding: 16px;
+  text-align: center;
+}
+
+/* ===== Modal ===== */
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.7);
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+}
+.modal-box {
+  background: #2e3b64;
+  border-radius: 16px;
+  width: 90%;
+  max-width: 900px;
+  padding: 30px;
+  position: relative;
+}
+.modal-close {
+  position: absolute;
+  top: 12px;
+  right: 16px;
+  font-size: 1.6rem;
+  cursor: pointer;
+}
+
+.modal-layout {
+  display: flex;
+  gap: 30px;
+}
+.modal-image img {
+  width: 100%;
+  max-width: 320px;
+}
+.modal-content {
+  flex: 1;
+}
+.modal-links a {
+  display: inline-block;
+  margin: 5px 5px 0 0;
+  padding: 6px 14px;
+  background: #e0f2fa;
+  color: #445692;
+  border-radius: 999px;
+  text-decoration: none;
+  font-size: 0.95rem;
+}
+
+/* RWD */
+@media (max-width: 768px) {
+  .modal-layout {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+/* ===== 團體活動 ===== */
+.history {
+  background-color:#121833;
+}
+.timeline {
+  max-width: 800px;
+  margin: auto;
+}
+.timeline li {
+  margin-bottom: 20px;
+}
+
+/* ===== 官方連結 ===== */
+.links {
+  background-color:radial-gradient(circle at 20% 30%, rgba(255,80,120,.25), transparent 45%),
+    radial-gradient(circle at 80% 25%, rgba(255,180,80,.25), transparent 45%),
+    radial-gradient(circle at 30% 80%, rgba(120,180,255,.25), transparent 45%),
+    radial-gradient(circle at 70% 75%, rgba(120,220,255,.25), transparent 45%),
+    radial-gradient(circle at 50% 50%, rgba(200,200,220,.15), transparent 50%);
+  color: #0f1a38;
+  text-align: center;
+}
+.links a {
+  display: inline-block;
+  margin: 10px;
+  padding: 10px 20px;
+  border: 1px solid #fff;
+  color: #fff;
+  text-decoration: none;
+  border-radius: 999px;
+}
+
+
+</style>
+</head>
+<body>
+<div class="menu-floating">
+  <a href="index.html">首頁</a>
+  <a href="about.html">公司</a>
+  <a href="member.html">成員</a>
+  <a href="media.html">媒體</a>
+  <a href="merch.html">周邊</a>
+</div>
+<!-- ===== Hero ===== -->
+<header class="hero">
+  <div class="hero-content">
+    <h1>Hololive English – Myth</h1>
+    <strong style="opacity:70%">
+    來自不同神話與時空的存在，在此交會，開啟了 Hololive EN 的神話序章。
+    </strong>
+  </div>
+</header>
+
+<!-- ===== 團體介紹 ===== -->
+<section class="about">
+  <h2 style="font: size 40px;">團體介紹</h2>
+  <pre>
+  <p style="opacity:70%;font-size: 15px;font-family:'Times New Roman', Times, serif">
+Hololive English – Myth 為 hololive production 於 2020 年推出的首個英語系 VTuber 團體
+象徵著 hololive 正式進軍全球市場的重要起點。
+團體名稱「Myth」源自神話，代表跨越時間、文化與語言的故事原型，也呼應成員們各自來自不同世界與傳說的設定。
+
+  
+Myth 組的五位成員分別以「死神」、「不死鳥」、「深海古神的使徒」、「時間旅行的偵探」與「亞特蘭提斯的鯊魚」為背景原型，
+將西方神話、奇幻敘事與現代網路文化融合，建立出易於理解又極具辨識度的角色形象。
+這樣的設定不僅降低了英語圈觀眾的理解門檻，也成功塑造出鮮明的團體世界觀。
+
+
+在內容表現上，Myth 成員橫跨音樂創作、遊戲實況、即時互動與大型線上活動，
+並以自然的跨文化溝通方式，拉近 VTuber 與海外觀眾之間的距離。
+其成功也成為後續 Hololive English 各世代（Council、Advent 等）的發展基礎。
+
+
+即使隨著時間推移，部分成員畢業或轉為 Affiliate，
+Hololive English – Myth 仍被視為 EN 圈的「原點世代」，其影響力持續存在於團體文化、粉絲社群與後續企劃之中。
+</p></pre></section>
+<!-- ===== 成員介紹 ===== -->
+<section class="members">
+  <h2 style="text-align:center;">Hololive EN – Myth 成員</h2>
+<br>
+  <div class="member-grid">
+    <div class="member-card" data-key="calliope">
+      <img src="pic/calliope-solo.jpg">
+      <div class="member-info"><h3 style="color: #ee455c;">Mori Calliope</h3></div>
+    </div>
+
+    <div class="member-card" data-key="kiara">
+      <img src="pic/kiwawa-solo.jpg">
+      <div class="member-info"><h3 style="color: #fd7526;">Takanashi Kiara</h3></div>
+    </div>
+
+    <div class="member-card" data-key="amelia">
+      <img src="pic/ame-solo.jpg">
+      <div class="member-info"><h3 style="color: #ffd063;">Watson Amelia</h3></div>
+    </div>
+
+    <div class="member-card" data-key="gura">
+      <img src="pic/gura-solo.jpg">
+      <div class="member-info"><h3 style="color: #6ebff8;">Gawr Gura</h3></div>
+    </div>
+
+     <div class="member-card" data-key="ina">
+      <img src="pic/ina-solo.jpg">
+      <div class="member-info"><h3 style="color: #975df4;">Ninomae Ina'nis</h3></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Modal ===== -->
+<div class="modal" id="memberModal">
+  <div class="modal-box">
+    <span class="modal-close" id="modalClose">&times;</span>
+
+    <div class="modal-layout">
+      <div class="modal-image">
+        <img id="modalImg">
+      </div>
+      <div class="modal-content">
+        <h2 id="modalName"></h2>
+        <p><strong>角色設定</strong><br><span id="modalRole"></span></p>
+        <br>
+        <p><strong>內容特色</strong><br><span id="modalStyle"></span></p>
+        <br>
+        <p><strong>代表作品／事蹟</strong><br><span id="modalWorks"></span></p>
+        <br>
+        <div class="modal-links" id="modalLinks"></div>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- ===== 團體紀錄 ===== -->
+<section class="history">
+  <h2>團體紀錄與活動</h2>
+  <ul class="timeline">
+    <li>2020｜Hololive English – Myth 正式出道</li>
+    <li>2020–2022｜多場跨語系合作直播與音樂企劃</li>
+    <li>2021｜首次大型線上演唱會參與</li>
+    <li>2024–2025｜成員轉為 Affiliate 與畢業階段</li>
+  </ul>
+</section>
+
+<!-- ===== 官方連結 ===== -->
+<section class="links">
+  <h2>官方連結</h2>
+  <a href="https://hololive.hololivepro.com/" target="_blank">Hololive Official</a>
+  <a href="https://www.youtube.com/@hololiveEnglish" target="_blank">YouTube</a>
+  <a href="https://twitter.com/hololive_En" target="_blank">X / Twitter</a>
+</section>
+
+
+<script>
+const memberData = {
+  calliope: {
+    name: "Mori Calliope / 森カリオペ",
+    image: "pic/calli_head.png",
+    role: "冥界死神的第一學徒",
+    style: "Rap、遊戲直播，以說唱音樂與音樂創作最出色，兼具酷帥與幽默。",
+    works: "專輯《Dead Beats》",
+    links: [
+      {text:"YouTube",url:"https://www.youtube.com/@MoriCalliope"},
+      {text:"X",url:"https://twitter.com/moricalliope"},
+      {text:"Official",url:"https://hololive.hololivepro.com/en/talents/mori-calliope/"}
+    ]}
+  ,
+  kiara: {
+    name: "Takanashi Kiara / 小鳥遊キアラ",
+    image: "pic/kiara_head.png",
+    role: "不死鳥，或稱鳳凰",
+    style: "神話組的活力源泉、喜歡分享生活與遊戲內容，並以多語言互動聞名",
+    works: "原創歌曲《SPARKS》",
+    links: [
+      {text:"YouTube",url:"https://www.youtube.com/@TakanashiKiara"},
+      {text:"X",url:"https://twitter.com/takanashikiara"},
+      {text:"Official",url:"https://hololive.hololivepro.com/en/talents/takanashi-kiara/"}
+    ]}
+  ,
+  amelia: {
+    name: "Watson Amelia / ワトソン・アメリア",
+    image: "pic/ame_head.png",
+    role: "時間旅行的偵探 (2024停止活動轉為幕後)",
+    style: "以節奏感強的遊戲實況與活潑互動聞名",
+    works: "EN 技術型直播代表",
+    links: [
+      {text:"YouTube",url:"https://www.youtube.com/@WatsonAmelia"},
+      {text:"X",url:"https://twitter.com/watsonameliaEN"},
+      {text:"Official",url:"https://hololive.hololivepro.com/en/talents/gawr-gura/"}
+    ]
+  },
+  gura: {
+    name: "Gawr Gura / がうる・ぐら",
+    image: "pic/gura_head.png",
+    role: "亞特蘭提斯的鯊魚 (2025已畢業)",
+    style: "其可愛造型與幽默直播風格擁有大量粉絲，擅長歌唱與節奏遊戲",
+    works: "VTuber 訂閱紀錄保持者",
+    links: [
+      {text:"Official",url:"https://hololive.hololivepro.com/en/talents/gawr-gura/"}
+    ]
+  },
+  ina: {
+    name: "Ninomae Ina’nis / 一伊那尓栖",
+    image: "pic/ina_head.png",
+    role: "深海古神的使徒",
+    style: "以溫柔沈穩的語氣和古典美感受歡迎，擅長創作與藝術內容",
+    works: "多場即時繪畫直播",
+    links: [
+      {text:"YouTube",url:"https://www.youtube.com/@NinomaeInanis"},
+      {text:"X",url:"https://twitter.com/ninomaeinanis"},
+      {text:"Official",url:"https://hololive.hololivepro.com/en/talents/ninomae-inanis/"}
+    ]
+  },
+};
+
+const modal = document.getElementById("memberModal");
+const modalImg = document.getElementById("modalImg");
+const modalName = document.getElementById("modalName");
+const modalRole = document.getElementById("modalRole");
+const modalStyle = document.getElementById("modalStyle");
+const modalWorks = document.getElementById("modalWorks");
+const modalLinks = document.getElementById("modalLinks");
+
+document.querySelectorAll(".member-card").forEach(card => {
+  card.onclick = () => {
+    const data = memberData[card.dataset.key];
+    modalImg.src = data.image;
+    modalName.textContent = data.name;
+    modalRole.textContent = data.role;
+    modalStyle.textContent = data.style;
+    modalWorks.textContent = data.works;
+
+    modalLinks.innerHTML = "";
+    data.links.forEach(l => {
+      const a = document.createElement("a");
+      a.href = l.url;
+      a.target = "_blank";
+      a.textContent = l.text;
+      modalLinks.appendChild(a);
+    });
+
+    modal.style.display = "flex";
+  };
+});
+
+document.getElementById("modalClose").onclick = () => modal.style.display = "none";
+modal.onclick = e => { if (e.target === modal) modal.style.display = "none"; };
+</script>
+
+</body>
+</html>
